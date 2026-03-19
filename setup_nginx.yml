@@ -1,0 +1,10 @@
+---
+- name: Налаштування Nginx
+  hosts: webservers
+  become: yes
+  tasks:
+    - name: Увімкнути сервіс Nginx при старті 0С
+      systemd:
+        name: nginx
+        enabled: yes
+        state: started
